@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry ❤️</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+        font-family: 'Poppins', sans-serif;
+        overflow: hidden;
+        animation: bgAnim 10s infinite alternate;
+    }
+    @keyframes bgAnim {
+        0% { background: linear-gradient(135deg, #fbc2eb, #a6c1ee); }
+        100% { background: linear-gradient(135deg, #a18cd1, #fbc2eb); }
+    }
+    .container {
+        text-align: center;
+        color: #fff;
+        background: rgba(0, 0, 0, 0.3);
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+    h1 {
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+        color: #fff;
+        text-shadow: 0 0 10px #ff4081, 0 0 20px #ff80ab;
+        animation: glow 1.5s infinite alternate;
+    }
+    @keyframes glow {
+        0% { text-shadow: 0 0 10px #ff4081, 0 0 20px #ff80ab; }
+        100% { text-shadow: 0 0 20px #ff80ab, 0 0 40px #f06292; }
+    }
+    .btns {
+        margin-top: 20px;
+    }
+    button {
+        padding: 12px 25px;
+        margin: 10px;
+        border: none;
+        border-radius: 30px;
+        font-size: 18px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-weight: bold;
+    }
+    #yesBtn {
+        background-color: #4CAF50;
+        color: white;
+        box-shadow: 0 5px 15px rgba(0,255,0,0.4);
+    }
+    #noBtn {
+        background-color: #f44336;
+        color: white;
+        position: relative;
+        box-shadow: 0 5px 15px rgba(255,0,0,0.4);
+    }
+    .thankyou {
+        display: none;
+        font-size: 2rem;
+        color: #ffeb3b;
+        margin-top: 20px;
+        animation: pop 1s ease forwards;
+    }
+    .loveyou {
+        display: none;
+        font-size: 2rem;
+        color: #ff4081;
+        margin-top: 10px;
+        animation: pop 1.2s ease forwards;
+    }
+    @keyframes pop {
+        0% { transform: scale(0); }
+        100% { transform: scale(1); }
+    }
+    .heart {
+        position: absolute;
+        font-size: 2rem;
+        color: #ff4081;
+        animation: float 6s linear infinite;
+    }
+    @keyframes float {
+        0% { transform: translateY(0); opacity: 1; }
+        100% { transform: translateY(-500px); opacity: 0; }
+    }
+    .gif {
+        display: none;
+        width: 150px;
+        margin-top: 20px;
+    }
+</style>
+</head>
+<body>
+    <audio id="bgMusic" autoplay loop muted>
+        <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+    </audio>
+    <div class="container">
+        <h1>I am so sorry that I hurt you. I am literally hurt as you. Please accept my sorry ❤️</h1>
+        <div class="btns">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+        </div>
+        <div class="thankyou">Thank you for forgiving me! ❤️😊</div>
+        <div class="loveyou">Love you so much! ❤️❤️❤️</div>
+        <img class="gif" src="https://media.giphy.com/media/l0MYEqEzwMWFCg8rm/giphy.gif" alt="Cute GIF">
+    </div>
+
+<script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const thankyou = document.querySelector('.thankyou');
+    const loveyou = document.querySelector('.loveyou');
+    const gif = document.querySelector('.gif');
+    const music = document.getElementById('bgMusic');
+    let noClickCount = 0;
+
+    document.body.addEventListener('click', () => {
+        music.muted = false;
+    }, { once: true });
+
+    noBtn.addEventListener('click', () => {
+        noClickCount++;
+        if(noClickCount < 3){
+            const x = Math.floor(Math.random() * 300) - 150;
+            const y = Math.floor(Math.random() * 300) - 150;
+            noBtn.style.transform = `translate(${x}px, ${y}px)`;
+        } else {
+            noBtn.style.display = 'none';
+        }
+    });
+
+    yesBtn.addEventListener('click', () => {
+        thankyou.style.display = 'block';
+        loveyou.style.display = 'block';
+        gif.style.display = 'block';
+        for(let i=0; i<20; i++){
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * window.innerWidth + 'px';
+            heart.style.top = window.innerHeight + 'px';
+            heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+    });
+</script>
+</body>
+</html>
